@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One Side Taxi – Udaipur ↔ Ahmedabad | Payal Travels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --or:#FF6B00; --or2:#FF9240;
+      --dark:#111827; --dark2:#1F2937; --body:#374151;
+      --muted:#6B7280; --light:#9CA3AF;
+      --bg:#F9FAFB; --bg2:#F3F4F6; --bg3:#E5E7EB;
+      --white:#FFFFFF; --border:#E5E7EB; --border2:#D1D5DB;
+      --green:#16A34A; --wa:#25D366; --emerald:#059669; --sky:#0284C7;
+      --radius:12px; --radius2:18px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--dark); overflow-x: hidden; line-height: 1.6; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: rgba(255,255,255,0.97); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .nav-in { max-width: 1160px; margin: 0 auto; padding: 0 16px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; color: var(--dark); }
+    .logo-mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--or), var(--or2)); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(255,107,0,0.35); flex-shrink: 0; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--dark); }
+    .nav-acts { display: flex; gap: 8px; }
+    .btn-outline-nav { font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border2); color: var(--dark2); text-decoration: none; background: var(--white); transition: background .2s; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .btn-outline-nav:hover { background: var(--bg); }
+    .btn-or-nav { font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 8px; background: linear-gradient(135deg, var(--or), var(--or2)); color: #fff; text-decoration: none; box-shadow: 0 4px 12px rgba(255,107,0,0.3); transition: opacity .2s, transform .15s; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .btn-or-nav:hover { opacity: .9; transform: translateY(-1px); }
+
+    /* HERO */
+    .hero { min-height: 100vh; padding: 60px 0 0; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+    .hero-img { position: absolute; inset: 0; z-index: 0; }
+    .hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 75%; }
+    .hero-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, rgba(10,10,10,0.75) 0%, rgba(10,10,10,0.6) 55%, rgba(10,10,10,0.35) 100%); }
+    .hero-inner { position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 52px; align-items: center; padding: 60px 24px 80px; }
+    .badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,107,0,0.18); border: 1px solid rgba(255,107,0,0.35); border-radius: 50px; padding: 5px 13px 5px 9px; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; color: #FFB067; text-transform: uppercase; margin-bottom: 20px; }
+    .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--or); animation: blink 1.8s infinite; }
+    @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(1.5)} }
+    h1.hero-h { font-family: 'Syne', sans-serif; font-size: clamp(38px, 6vw, 76px); font-weight: 800; line-height: .97; letter-spacing: -2.5px; color: #fff; margin-bottom: 20px; }
+    h1.hero-h .or { color: var(--or2); }
+    h1.hero-h .gr { color: #4ADE80; }
+    .hero-sub { font-size: 15px; line-height: 1.78; color: rgba(255,255,255,0.75); max-width: 430px; margin-bottom: 28px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn-hero-or { display: inline-flex; align-items: center; gap: 9px; background: linear-gradient(135deg, var(--or), var(--or2)); color: #fff; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 15px; padding: 14px 24px; border-radius: 12px; text-decoration: none; box-shadow: 0 8px 24px rgba(255,107,0,0.4); transition: transform .2s, box-shadow .2s; }
+    .btn-hero-or:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(255,107,0,0.5); }
+    .btn-hero-wa { display: inline-flex; align-items: center; gap: 9px; background: rgba(37,211,102,0.15); border: 1px solid rgba(37,211,102,0.4); color: #4ADE80; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; padding: 14px 24px; border-radius: 12px; text-decoration: none; transition: background .2s, transform .2s; }
+    .btn-hero-wa:hover { background: rgba(37,211,102,0.25); transform: translateY(-2px); }
+    .trust-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tpill { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 50px; padding: 5px 12px; font-size: 12px; color: rgba(255,255,255,0.8); font-weight: 500; }
+
+    /* HERO CARD */
+    .hero-card { background: rgba(255,255,255,0.97); border-radius: 20px; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.25); position: relative; overflow: hidden; }
+    .hero-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--or), var(--or2), #4ADE80); }
+    .route-row { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+    .city-pill { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800; color: var(--dark); white-space: nowrap; }
+    .rmid { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+    .rline { width: 100%; height: 2px; background: linear-gradient(90deg, var(--or), #4ADE80); border-radius: 2px; position: relative; }
+    .rline::after { content: ''; position: absolute; right: -5px; top: -5px; border: 5px solid transparent; border-left: 8px solid #4ADE80; }
+    .rlbl { font-size: 10px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .sbox { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; transition: background .2s; }
+    .sbox:hover { background: var(--bg2); }
+    .sval { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: var(--or); line-height: 1; margin-bottom: 3px; }
+    .slbl { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .tagrow { display: flex; flex-wrap: wrap; gap: 6px; }
+    .itag { display: inline-flex; align-items: center; gap: 5px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 5px 9px; font-size: 11px; color: var(--body); font-weight: 500; }
+
+    /* MARQUEE */
+    .mbar { overflow: hidden; white-space: nowrap; padding: 11px 0; background: var(--dark); }
+    .mtrack { display: inline-flex; animation: mq 28s linear infinite; }
+    @keyframes mq { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .mi { display: inline-flex; align-items: center; gap: 10px; padding: 0 24px; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+    .md { width: 5px; height: 5px; border-radius: 50%; background: var(--or); flex-shrink: 0; }
+
+    /* SECTIONS */
+    section { padding: 72px 0; }
+    .sec-bg { background: var(--bg); }
+    .sec-white { background: var(--white); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--or); }
+    .eyebrow::before { content: ''; display: block; width: 20px; height: 2px; background: var(--or); }
+    .sh { font-family: 'Syne', sans-serif; font-size: clamp(24px, 3.8vw, 44px); font-weight: 800; letter-spacing: -1.5px; line-height: 1.1; color: var(--dark); margin-bottom: 12px; }
+    .ss { font-size: 15px; color: var(--muted); line-height: 1.8; max-width: 480px; }
+
+    /* STATS BAR */
+    .stats-bar { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .stats-row { display: grid; grid-template-columns: repeat(4,1fr); }
+    .stat-item { padding: 28px 16px; border-right: 1px solid var(--border); text-align: center; }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: var(--or); line-height: 1; margin-bottom: 5px; }
+    .stat-lbl { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+    /* FEATURES */
+    .fgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 44px; }
+    .fc { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius2); padding: 26px 22px; transition: box-shadow .25s, transform .25s; position: relative; overflow: hidden; }
+    .fc:hover { box-shadow: 0 12px 32px rgba(0,0,0,0.08); transform: translateY(-3px); }
+    .fc::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; opacity: 0; transition: opacity .25s; }
+    .fc:nth-child(1)::after,.fc:nth-child(4)::after { background: linear-gradient(90deg, var(--or), var(--or2)); }
+    .fc:nth-child(2)::after,.fc:nth-child(5)::after { background: linear-gradient(90deg, var(--emerald), #4ADE80); }
+    .fc:nth-child(3)::after,.fc:nth-child(6)::after { background: linear-gradient(90deg, var(--sky), #38BDF8); }
+    .fc:hover::after { opacity: 1; }
+    .fi { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+    .fi-or { background: #FFF4EC; border: 1px solid #FFD4B0; }
+    .fi-em { background: #ECFDF5; border: 1px solid #A7F3D0; }
+    .fi-sk { background: #EFF6FF; border: 1px solid #BAE6FD; }
+    .fct { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .fcd { font-size: 13px; color: var(--muted); line-height: 1.72; }
+
+    /* FLEET */
+    .flgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 44px; }
+    .flcard { border-radius: var(--radius2); overflow: hidden; border: 1px solid var(--border); background: var(--white); transition: box-shadow .3s, transform .3s; }
+    .flcard:hover { box-shadow: 0 16px 40px rgba(0,0,0,0.1); transform: translateY(-4px); }
+    .flimg { width: 100%; height: 190px; object-fit: cover; display: block; transition: transform .4s; }
+    .flcard:hover .flimg { transform: scale(1.04); }
+    .flbody { padding: 16px 18px; }
+    .flname { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; color: var(--dark); margin-bottom: 3px; }
+    .fldesc { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .fl-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .fl-tag { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 50px; }
+    .ft-or { background: #FFF4EC; color: var(--or); border: 1px solid #FFD4B0; }
+    .ft-em { background: #ECFDF5; color: var(--emerald); border: 1px solid #A7F3D0; }
+    .ft-sk { background: #EFF6FF; color: var(--sky); border: 1px solid #BAE6FD; }
+
+    /* ROUTES */
+    .rgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 44px; }
+    .rc { border-radius: var(--radius2); overflow: hidden; border: 1px solid var(--border); background: var(--white); transition: box-shadow .25s, transform .25s; }
+    .rc:hover { box-shadow: 0 16px 40px rgba(0,0,0,0.1); transform: translateY(-4px); }
+    .rc-iw { position: relative; height: 155px; overflow: hidden; }
+    .rc-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+    .rc:hover .rc-img { transform: scale(1.06); }
+    .rc-ov { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 60%); }
+    .rc-lbl { position: absolute; bottom: 12px; left: 14px; right: 14px; font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; color: #fff; letter-spacing: -.3px; }
+    .rc-body { padding: 16px 18px; }
+    .rc-badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; padding: 3px 10px; border-radius: 50px; margin-bottom: 10px; }
+    .rb-or { background: #FFF4EC; color: var(--or); border: 1px solid #FFD4B0; }
+    .rb-em { background: #ECFDF5; color: var(--emerald); border: 1px solid #A7F3D0; }
+    .rb-sk { background: #EFF6FF; color: var(--sky); border: 1px solid #BAE6FD; }
+    .rc-meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 5px; }
+    .rc-div { height: 1px; background: var(--border); margin-bottom: 10px; }
+    .rc-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .rc-li { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--body); font-weight: 500; }
+    .rc-btn { display: block; text-align: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 13px; padding: 11px; border-radius: 10px; text-decoration: none; transition: opacity .2s; }
+    .rc-btn:hover { opacity: .9; }
+    .rb-btn-or { background: linear-gradient(135deg, var(--or), var(--or2)); color: #fff; box-shadow: 0 4px 14px rgba(255,107,0,0.3); }
+    .rb-btn-em { background: linear-gradient(135deg, var(--emerald), #4ADE80); color: #fff; box-shadow: 0 4px 14px rgba(5,150,105,0.25); }
+    .rb-btn-sk { background: linear-gradient(135deg, var(--sky), #38BDF8); color: #fff; box-shadow: 0 4px 14px rgba(2,132,199,0.25); }
+
+    /* PROCESS */
+    .pgrid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-top: 44px; }
+    .ps { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius2); padding: 24px 20px; transition: box-shadow .25s, transform .25s; }
+    .ps:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.07); transform: translateY(-3px); }
+    .ps-n { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 2.5px; margin-bottom: 12px; color: var(--or); }
+    .ps-ic { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .ps:nth-child(1) .ps-ic { background: #FFF4EC; border: 1px solid #FFD4B0; }
+    .ps:nth-child(2) .ps-ic { background: #ECFDF5; border: 1px solid #A7F3D0; }
+    .ps:nth-child(3) .ps-ic { background: #EFF6FF; border: 1px solid #BAE6FD; }
+    .ps:nth-child(4) .ps-ic { background: #FFF4EC; border: 1px solid #FFD4B0; }
+    .ps-t { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+    .ps-d { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+    /* TRUST */
+    .tgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: center; }
+    .timgw { border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0,0,0,0.1); }
+    .timgw img { width: 100%; height: 340px; object-fit: cover; display: block; }
+    .tpoints { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+    .tp { display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); transition: box-shadow .2s; }
+    .tp:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .tpic { width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .tp-t { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 2px; }
+    .tp-d { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* BOOKING */
+    .bgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: start; margin-top: 44px; }
+    .bdesc { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 22px; }
+    .clinks { display: flex; flex-direction: column; gap: 12px; }
+    .clink { display: flex; align-items: center; gap: 14px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px 17px; text-decoration: none; transition: box-shadow .2s, transform .2s; }
+    .clink:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.07); transform: translateX(4px); }
+    .clic { width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .clic-or { background: #FFF4EC; border: 1px solid #FFD4B0; }
+    .clic-wa { background: #F0FDF4; border: 1px solid #BBF7D0; }
+    .clbl { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .8px; text-transform: uppercase; margin-bottom: 3px; }
+    .cval { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800; color: var(--dark); }
+    .fcard { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 28px; box-shadow: 0 8px 32px rgba(0,0,0,0.06); position: relative; overflow: hidden; }
+    .fcard::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--or), var(--or2), #4ADE80); }
+    .fh { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: var(--dark); letter-spacing: -.5px; margin-bottom: 4px; }
+    .fsub { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+    .fg { margin-bottom: 14px; }
+    .fr2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 7px; }
+    input, select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--dark); font-family: 'DM Sans', sans-serif; font-size: 14px; padding: 11px 14px; border-radius: 9px; outline: none; appearance: none; transition: border-color .2s, background .2s; }
+    input::placeholder { color: var(--light); }
+    input:focus, select:focus { border-color: var(--or); background: var(--white); box-shadow: 0 0 0 3px rgba(255,107,0,0.1); }
+    select option { background: var(--white); color: var(--dark); }
+    .subbtn { width: 100%; margin-top: 8px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px; background: linear-gradient(135deg, var(--or), var(--or2)); color: #fff; font-family: 'Syne', sans-serif; font-weight: 900; font-size: 16px; padding: 15px; border-radius: 11px; box-shadow: 0 6px 20px rgba(255,107,0,0.35); transition: opacity .2s, transform .15s; }
+    .subbtn:hover { opacity: .9; transform: translateY(-2px); }
+
+    /* TESTIMONIALS */
+    .tgrid2 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 44px; }
+    .tc { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius2); padding: 22px; transition: box-shadow .25s, transform .25s; }
+    .tc:hover { box-shadow: 0 12px 32px rgba(0,0,0,0.07); transform: translateY(-3px); }
+    .tc-stars { display: flex; gap: 3px; margin-bottom: 12px; }
+    .tc-q { font-size: 14px; color: var(--body); line-height: 1.8; margin-bottom: 16px; font-style: italic; }
+    .tc-div { height: 1px; background: var(--border); margin-bottom: 14px; }
+    .tc-auth { display: flex; align-items: center; gap: 10px; }
+    .tcav { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 800; }
+    .av1 { background: #FFF4EC; border: 1px solid #FFD4B0; color: var(--or); }
+    .av2 { background: #ECFDF5; border: 1px solid #A7F3D0; color: var(--emerald); }
+    .av3 { background: #EFF6FF; border: 1px solid #BAE6FD; color: var(--sky); }
+    .tc-name { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--dark); }
+    .tc-route { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* CTA */
+    .cta-sec { background: var(--dark); text-align: center; position: relative; overflow: hidden; }
+    .cta-sec::before { content: ''; position: absolute; top: -120px; left: 50%; transform: translateX(-50%); width: 600px; height: 400px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,107,0,0.12) 0%, transparent 65%); pointer-events: none; }
+    .cta-h { font-family: 'Syne', sans-serif; font-size: clamp(28px, 5vw, 60px); font-weight: 800; letter-spacing: -2px; line-height: 1.02; color: #fff; margin-bottom: 14px; }
+    .cta-h .or { color: var(--or2); }
+    .cta-s { font-size: 15px; color: rgba(255,255,255,0.55); max-width: 420px; margin: 0 auto 32px; line-height: 1.75; }
+    .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--border); background: var(--white); padding: 24px 0; }
+    .fin { max-width: 1160px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .fcopy { font-size: 13px; color: var(--muted); }
+
+    /* REVEAL */
+    .rev { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .rev.in { opacity: 1; transform: translateY(0); }
+    .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s}
+
+    /* ═══════════════════════════════════════
+       MOBILE RESPONSIVE — max-width: 768px
+       ═══════════════════════════════════════ */
+    @media (max-width: 768px) {
+
+      /* NAV */
+      .nav-links { display: none; }
+      .btn-outline-nav .nav-phone-text { display: none; }
+      .nav-in { padding: 0 16px; height: 56px; }
+      .nav-logo { font-size: 14px; }
+      .nav-logo-text { display: none; }
+      .btn-outline-nav { padding: 7px 10px; font-size: 12px; }
+      .btn-or-nav { padding: 7px 12px; font-size: 12px; }
+
+      /* HERO — stack to single column */
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 40px 16px 48px;
+      }
+      h1.hero-h { font-size: 38px; letter-spacing: -2px; }
+      .hero-sub { font-size: 14px; }
+      .btn-hero-or, .btn-hero-wa { font-size: 14px; padding: 12px 20px; }
+      .hero-btns { gap: 10px; }
+      .tpill { font-size: 11px; padding: 4px 10px; }
+
+      /* HERO CARD — tighter on mobile */
+      .hero-card { padding: 18px; border-radius: 16px; }
+      .city-pill { font-size: 13px; padding: 8px 10px; }
+      .sval { font-size: 18px; }
+      .sgrid { gap: 7px; }
+      .sbox { padding: 11px; }
+
+      /* STATS BAR — 2×2 grid */
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .stat-item { padding: 20px 10px; border-bottom: 1px solid var(--border); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-num { font-size: 26px; }
+      .stat-lbl { font-size: 11px; }
+
+      /* SECTION PADDING */
+      section { padding: 52px 0; }
+      .container { padding: 0 16px; }
+
+      /* FEATURES — 1 column */
+      .fgrid { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
+      .fc { padding: 20px 18px; }
+
+      /* FLEET — 1 column */
+      .flgrid { grid-template-columns: 1fr; gap: 14px; margin-top: 28px; }
+      .flimg { height: 200px; }
+
+      /* ROUTES — 1 column */
+      .rgrid { grid-template-columns: 1fr; gap: 14px; margin-top: 28px; }
+      .rc-iw { height: 170px; }
+
+      /* PROCESS — 2×2 grid */
+      .pgrid { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+      .ps { padding: 18px 16px; }
+      .ps-ic { width: 38px; height: 38px; }
+      .ps-t { font-size: 14px; }
+      .ps-d { font-size: 12px; }
+
+      /* TRUST — stack */
+      .tgrid { grid-template-columns: 1fr; gap: 28px; }
+      .timgw img { height: 220px; }
+      .tpoints { margin-top: 16px; gap: 10px; }
+      .tp { padding: 12px 14px; gap: 12px; }
+      .tpic { width: 36px; height: 36px; }
+
+      /* BOOKING — stack */
+      .bgrid { grid-template-columns: 1fr; gap: 28px; margin-top: 28px; }
+      .fr2 { grid-template-columns: 1fr; gap: 0; }
+      .fcard { padding: 22px 18px; }
+      .fh { font-size: 18px; }
+      .cval { font-size: 13px; }
+
+      /* TESTIMONIALS — 1 column */
+      .tgrid2 { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
+
+      /* CTA */
+      .cta-btns { flex-direction: column; align-items: center; gap: 10px; }
+      .btn-hero-or, .btn-hero-wa { width: 100%; max-width: 300px; justify-content: center; }
+      .cta-h { letter-spacing: -1.5px; }
+
+      /* FOOTER */
+      .fin { flex-direction: column; text-align: center; gap: 8px; }
+    }
+
+    /* ═══════════════════════════════════════
+       TABLET — 769px to 1024px
+       ═══════════════════════════════════════ */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr 1fr; gap: 32px; padding: 48px 24px 64px; }
+      h1.hero-h { font-size: 46px; }
+      .fgrid { grid-template-columns: 1fr 1fr; }
+      .flgrid { grid-template-columns: 1fr 1fr; }
+      .rgrid { grid-template-columns: 1fr 1fr; }
+      .pgrid { grid-template-columns: 1fr 1fr; }
+      .tgrid { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .tgrid2 { grid-template-columns: 1fr 1fr; }
+      .bgrid { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .stats-row { grid-template-columns: repeat(4,1fr); }
+      .nav-links { gap: 18px; }
+      .nav-links a { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <a href="#" class="nav-logo">
+      <div class="logo-mark"><i data-lucide="car" style="width:18px;height:18px;color:#fff;stroke-width:2.5;"></i></div>
+      <span>One Side Taxi</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Why Us</a></li>
+      <li><a href="#fleet">Fleet</a></li>
+      <li><a href="#routes">Routes</a></li>
+      <li><a href="#book">Book</a></li>
+    </ul>
+    <div class="nav-acts">
+      <a href="tel:9327032122" class="btn-outline-nav">
+        <i data-lucide="phone" style="width:13px;height:13px;color:#6B7280;stroke-width:2;"></i>
+        <span class="nav-phone-text">9327032122</span>
+      </a>
+      <a href="https://wa.me/917229805400" target="_blank" class="btn-or-nav">
+        <i data-lucide="message-circle" style="width:13px;height:13px;color:#fff;stroke-width:2.5;"></i>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img">
+    <img src="https://img.freepik.com/premium-photo/udaipur-city-palace-evening-view-udaipur-india_163782-20552.jpg" alt="India highway">
+  </div>
+  <div class="hero-inner">
+    <div>
+      <div class="badge"><div class="badge-dot"></div>Udaipur's #1 One-Way Cab</div>
+      <h1 class="hero-h">One Way.<br><span class="or">Best Price.</span><br><span class="gr">Zero Return.</span></h1>
+      <p class="hero-sub">Premium cab service between Udaipur and Ahmedabad. Pay only for the distance you travel — toll, GPS and airport pickup all included.</p>
+      <div class="hero-btns">
+        <a href="tel:9327032122" class="btn-hero-or"><i data-lucide="phone-call" style="width:17px;height:17px;color:#fff;stroke-width:2.5;"></i>Call Now</a>
+        <a href="https://wa.me/917229805400" target="_blank" class="btn-hero-wa"><i data-lucide="message-circle" style="width:17px;height:17px;stroke-width:2.5;"></i>WhatsApp Us</a>
+      </div>
+      <div class="trust-pills">
+        <div class="tpill"><i data-lucide="check-circle-2" style="width:12px;height:12px;color:#4ADE80;stroke-width:2.5;"></i>Toll Included</div>
+        <div class="tpill"><i data-lucide="check-circle-2" style="width:12px;height:12px;color:#4ADE80;stroke-width:2.5;"></i>No Hidden Charges</div>
+        <div class="tpill"><i data-lucide="check-circle-2" style="width:12px;height:12px;color:#4ADE80;stroke-width:2.5;"></i>24/7 Available</div>
+      </div>
+    </div>
+    <div>
+      <div class="hero-card">
+        <div class="route-row">
+          <div class="city-pill">Udaipur</div>
+          <div class="rmid"><div class="rline"></div><div class="rlbl">~260 km · 4.5 hrs</div></div>
+          <div class="city-pill">Ahmedabad</div>
+        </div>
+        <div class="sgrid">
+          <div class="sbox"><div class="sval">5000+</div><div class="slbl">Happy Rides</div></div>
+          <div class="sbox"><div class="sval">4.9★</div><div class="slbl">Avg. Rating</div></div>
+          <div class="sbox"><div class="sval">₹0</div><div class="slbl">Hidden Charges</div></div>
+          <div class="sbox"><div class="sval">24/7</div><div class="slbl">Available</div></div>
+        </div>
+        <div class="tagrow">
+          <div class="itag"><i data-lucide="map-pin" style="width:11px;height:11px;color:var(--emerald);stroke-width:2.5;"></i>Live GPS</div>
+          <div class="itag"><i data-lucide="calendar" style="width:11px;height:11px;color:var(--emerald);stroke-width:2.5;"></i>Advance Booking</div>
+          <div class="itag"><i data-lucide="shield-check" style="width:11px;height:11px;color:var(--emerald);stroke-width:2.5;"></i>Verified</div>
+          <div class="itag"><i data-lucide="plane" style="width:11px;height:11px;color:var(--emerald);stroke-width:2.5;"></i>Airport</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mbar">
+  <div class="mtrack">
+    <span class="mi"><span class="md"></span>Udaipur to Ahmedabad</span>
+    <span class="mi"><span class="md"></span>One Way — No Return Charge</span>
+    <span class="mi"><span class="md"></span>Toll Tax Included</span>
+    <span class="mi"><span class="md"></span>Airport Pickup &amp; Drop</span>
+    <span class="mi"><span class="md"></span>Live GPS Tracking</span>
+    <span class="mi"><span class="md"></span>Swift Dzire · Ertiga · Innova</span>
+    <span class="mi"><span class="md"></span>Udaipur to Ahmedabad</span>
+    <span class="mi"><span class="md"></span>One Way — No Return Charge</span>
+    <span class="mi"><span class="md"></span>Toll Tax Included</span>
+    <span class="mi"><span class="md"></span>Airport Pickup &amp; Drop</span>
+    <span class="mi"><span class="md"></span>Live GPS Tracking</span>
+    <span class="mi"><span class="md"></span>Swift Dzire · Ertiga · Innova</span>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-item rev"><div class="stat-num">5000+</div><div class="stat-lbl">Rides Completed</div></div>
+      <div class="stat-item rev d1"><div class="stat-num">4.9★</div><div class="stat-lbl">Average Rating</div></div>
+      <div class="stat-item rev d2"><div class="stat-num">₹0</div><div class="stat-lbl">Hidden Charges</div></div>
+      <div class="stat-item rev d3"><div class="stat-num">24/7</div><div class="stat-lbl">Availability</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features" class="sec-bg">
+  <div class="container">
+    <div class="rev"><div class="eyebrow">Why Choose Us</div></div>
+    <h2 class="sh rev d1">The Smarter Way<br>to Travel One Way</h2>
+    <p class="ss rev d2">No return fare. No surprises. Best price, clean car, on time — every single ride.</p>
+    <div class="fgrid">
+      <div class="fc rev"><div class="fi fi-or"><i data-lucide="indian-rupee" style="width:20px;height:20px;color:var(--or);stroke-width:2;"></i></div><div class="fct">Best One-Way Price</div><p class="fcd">Pay only for the direction you travel. Zero return fare — guaranteed lowest rate.</p></div>
+      <div class="fc rev d1"><div class="fi fi-em"><i data-lucide="shield-check" style="width:20px;height:20px;color:var(--emerald);stroke-width:2;"></i></div><div class="fct">Verified Drivers</div><p class="fcd">Police-verified, trained, experienced drivers on the Udaipur–Ahmedabad highway.</p></div>
+      <div class="fc rev d2"><div class="fi fi-sk"><i data-lucide="map-pin" style="width:20px;height:20px;color:var(--sky);stroke-width:2;"></i></div><div class="fct">Live GPS Tracking</div><p class="fcd">Share your real-time journey with family. Full transparency from pickup to drop.</p></div>
+      <div class="fc rev"><div class="fi fi-or"><i data-lucide="badge-check" style="width:20px;height:20px;color:var(--or);stroke-width:2;"></i></div><div class="fct">Toll Tax Included</div><p class="fcd">All highway tolls pre-included in your quoted fare. Zero surprise payments.</p></div>
+      <div class="fc rev d1"><div class="fi fi-em"><i data-lucide="plane-landing" style="width:20px;height:20px;color:var(--emerald);stroke-width:2;"></i></div><div class="fct">Airport Pickup &amp; Drop</div><p class="fcd">Direct service from both airports. We track your flight for on-time pickup.</p></div>
+      <div class="fc rev d2"><div class="fi fi-sk"><i data-lucide="star" style="width:20px;height:20px;color:var(--sky);stroke-width:2;"></i></div><div class="fct">Premium Fleet</div><p class="fcd">Clean, AC-serviced Dzire, Ertiga and Innova Crysta — maintained for your comfort.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FLEET -->
+<section id="fleet" class="sec-white">
+  <div class="container">
+    <div class="rev"><div class="eyebrow">Our Fleet</div></div>
+    <h2 class="sh rev d1">Travel in Comfort</h2>
+    <p class="ss rev d2">All vehicles are air-conditioned and cleaned before every ride.</p>
+    <div class="flgrid">
+      <div class="flcard rev">
+        <img class="flimg" src="https://www.carandbike.com/_next/image?url=https%3A%2F%2Fmedia.mahindrafirstchoice.com%2Flive_web_images%2Fusedcarsimg%2Fmfc%2F4404%2F568778%2Fcover_image-20230702155831.png&w=750&q=75" alt="Swift Dzire Sedan" onerror="this.src='https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=700&q=80&fit=crop'">
+        <div class="flbody">
+          <div class="flname">Swift Dzire</div>
+          <div class="fldesc">Compact Sedan · Up to 4 passengers</div>
+          <div class="fl-tags"><span class="fl-tag ft-or">Sedan</span><span class="fl-tag ft-em">AC</span><span class="fl-tag ft-sk">Toll Incl.</span></div>
+        </div>
+      </div>
+      <div class="flcard rev d1">
+        <img class="flimg" src="https://parkplus.io/_next/image?url=https%3A%2F%2Fparkplus-bkt-img.parkplus.io%2Fproduction%2Fparkplus_vehicle%2Fpublic%2Fmodel_root_images_image_20251219190509586681_a2c4ce60-3530-476c-b514-019e49c6928e.avif&w=1920&q=75" alt="Ertiga MPV" onerror="this.src='https://images.unsplash.com/photo-1502877338535-766e1452684a?w=700&q=80&fit=crop'">
+        <div class="flbody">
+          <div class="flname">Ertiga / MPV</div>
+          <div class="fldesc">Multi-Purpose Vehicle · Up to 6 passengers</div>
+          <div class="fl-tags"><span class="fl-tag ft-or">MPV</span><span class="fl-tag ft-em">AC</span><span class="fl-tag ft-sk">Toll Incl.</span></div>
+        </div>
+      </div>
+      <div class="flcard rev d2">
+        <img class="flimg" src="https://www.mahindrafirstchoice.com/_next/image?url=https%3A%2F%2Fmedia.mahindrafirstchoice.com%2Flive_web_images%2Fusedcarsimg%2Fmfc%2F4348%2F582999%2Fcover_image-20230826142214.jpg&w=1200&q=75" alt="Innova Crysta SUV" onerror="this.src='https://images.unsplash.com/photo-1563720223185-11003d516935?w=700&q=80&fit=crop'">
+        <div class="flbody">
+          <div class="flname">Innova Crysta</div>
+          <div class="fldesc">Premium MUV · Up to 7 passengers</div>
+          <div class="fl-tags"><span class="fl-tag ft-or">Premium</span><span class="fl-tag ft-em">AC</span><span class="fl-tag ft-sk">Toll Incl.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTES -->
+<section id="routes" class="sec-bg">
+  <div class="container">
+    <div class="rev"><div class="eyebrow">Our Routes</div></div>
+    <h2 class="sh rev d1">Where We Take You</h2>
+    <p class="ss rev d2">Fixed, transparent pricing. No meters, no last-minute additions — ever.</p>
+    <div class="rgrid">
+      <div class="rc rev">
+        <div class="rc-iw">
+          <img class="rc-img" src="https://img.freepik.com/premium-photo/udaipur-city-palace-rajasthan-state-india_297184-164.jpg" alt="Udaipur Lake Palace" onerror="this.src='https://images.unsplash.com/photo-1466220549276-aef9ce186540?w=700&q=80&fit=crop'">
+          <div class="rc-ov"></div>
+          <div class="rc-lbl">Udaipur <span style="color:var(--or2)">→</span> Ahmedabad</div>
+        </div>
+        <div class="rc-body">
+          <div class="rc-badge rb-or">One Way</div>
+          <div class="rc-meta"><i data-lucide="navigation" style="width:12px;height:12px;color:var(--or);stroke-width:2;"></i>~260 km &nbsp;·&nbsp; ~4.5 hours</div>
+          <div class="rc-div"></div>
+          <div class="rc-list">
+            <div class="rc-li"><i data-lucide="check" style="width:13px;height:13px;color:var(--or);stroke-width:2.5;flex-shrink:0;"></i>Toll included</div>
+            <div class="rc-li"><i data-lucide="check" style="width:13px;height:13px;color:var(--or);stroke-width:2.5;flex-shrink:0;"></i>Live GPS</div>
+            <div class="rc-li"><i data-lucide="check" style="width:13px;height:13px;color:var(--or);stroke-width:2.5;flex-shrink:0;"></i>No return fare</div>
+          </div>
+          <a href="tel:9327032122" class="rc-btn rb-btn-or">Book This Route</a>
+        </div>
+      </div>
+      <div class="rc rev d1">
+        <div class="rc-iw">
+          <img class="rc-img" src="https://worldheritagesites.net/wp-content/uploads/2023/04/Jami-Masjid.jpg" alt="Ahmedabad" onerror="this.src='https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=700&q=80&fit=crop'">
+          <div class="rc-ov"></div>
+          <div class="rc-lbl">Ahmedabad <span style="color:#4ADE80">→</span> Udaipur</div>
+        </div>
+        <div class="rc-body">
+          <div class="rc-badge rb-em">One Way</div>
+          <div class="rc-meta"><i data-lucide="navigation" style="width:12px;height:12px;color:var(--emerald);stroke-width:2;"></i>~260 km &nbsp;·&nbsp; ~4.5 hours</div>
+          <div class="rc-div"></div>
+          <div class="rc-list">
+            <div class="rc-li"><i data-lucide="check" style="width:13px;height:13px;color:var(--emerald);stroke-width:2.5;flex-shrink:0;"></i>Toll included</div>
+            <div class="rc-li"><i data-lucide="check" style="width:13px;height:13px;color:var(--emerald);stroke-width:2.5;flex-shrink:0;"></i>Live GPS</div>
+            <div class="rc-li"><i data-lucide="check" style="width:13px;height:13px;color:var(--emerald);stroke-width:2.5;flex-shrink:0;"></i>No return fare</div>
+          </div>
+          <a href="tel:9327032122" class="rc-btn rb-btn-em">Book This Route</a>
+        </div>
+      </div>
+      <div class="rc rev d2">
+        <div class="rc-iw">
+          <img class="rc-img" src="https://images.livemint.com/img/2019/02/25/original/78c14044-38eb-11e9-96e1-5657370b3554_1551120745536.jpg" alt="Airport Terminal">
+          <div class="rc-ov"></div>
+          <div class="rc-lbl">Airport <span style="color:#38BDF8">↔</span> City</div>
+        </div>
+        <div class="rc-body">
+          <div class="rc-badge rb-sk">Pickup &amp; Drop</div>
+          <div class="rc-meta"><i data-lucide="plane" style="width:12px;height:12px;color:var(--sky);stroke-width:2;"></i>Udaipur &amp; Ahmedabad</div>
+          <div class="rc-div"></div>
+          <div class="rc-list">
+            <div class="rc-li"><i data-lucide="check" style="width:13px;height:13px;color:var(--sky);stroke-width:2.5;flex-shrink:0;"></i>Flight tracking</div>
+            <div class="rc-li"><i data-lucide="check" style="width:13px;height:13px;color:var(--sky);stroke-width:2.5;flex-shrink:0;"></i>Meet &amp; greet</div>
+            <div class="rc-li"><i data-lucide="check" style="width:13px;height:13px;color:var(--sky);stroke-width:2.5;flex-shrink:0;"></i>Luggage help</div>
+          </div>
+          <a href="tel:9327032122" class="rc-btn rb-btn-sk">Book Airport Ride</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec-white">
+  <div class="container">
+    <div class="rev"><div class="eyebrow">How It Works</div></div>
+    <h2 class="sh rev d1">Book in Under 2 Minutes</h2>
+    <p class="ss rev d2">No app, no registration, no hassle. Just your route and a quick message.</p>
+    <div class="pgrid">
+      <div class="ps rev"><div class="ps-n">01</div><div class="ps-ic"><i data-lucide="phone" style="width:20px;height:20px;color:var(--or);stroke-width:2;"></i></div><div class="ps-t">Call or WhatsApp</div><p class="ps-d">Share your route and date. No app needed.</p></div>
+      <div class="ps rev d1"><div class="ps-n">02</div><div class="ps-ic"><i data-lucide="receipt" style="width:20px;height:20px;color:var(--emerald);stroke-width:2;"></i></div><div class="ps-t">Get Your Price</div><p class="ps-d">Fixed all-inclusive quote. Toll and fuel covered.</p></div>
+      <div class="ps rev d2"><div class="ps-n">03</div><div class="ps-ic"><i data-lucide="calendar-check" style="width:20px;height:20px;color:var(--sky);stroke-width:2;"></i></div><div class="ps-t">Confirm Booking</div><p class="ps-d">Accept the quote, locked. No advance payment.</p></div>
+      <div class="ps rev d3"><div class="ps-n">04</div><div class="ps-ic"><i data-lucide="car" style="width:20px;height:20px;color:var(--or);stroke-width:2;"></i></div><div class="ps-t">Enjoy the Ride</div><p class="ps-d">Driver on time. Track live, arrive comfortably.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="sec-bg">
+  <div class="container">
+    <div class="tgrid">
+      <div class="timgw rev">
+        <img src="https://thumbs.dreamstime.com/b/suntaxi-vehicles-including-sedans-suv-parked-outside-modern-building-prominent-marble-columns-three-white-consisting-421783226.jpg" alt="Professional taxi fleet" onerror="this.src='https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=700&q=80&fit=crop'">
+      </div>
+      <div>
+        <div class="rev"><div class="eyebrow">Our Promise</div></div>
+        <h2 class="sh rev d1">Safe, Reliable<br>&amp; On Time.</h2>
+        <p class="ss rev d2" style="margin-bottom:0;">Every driver is background-checked, trained and committed to your safety.</p>
+        <div class="tpoints">
+          <div class="tp rev">
+            <div class="tpic" style="background:#FFF4EC;border:1px solid #FFD4B0;"><i data-lucide="user-check" style="width:20px;height:20px;color:var(--or);stroke-width:2;"></i></div>
+            <div><div class="tp-t">Police Verified</div><div class="tp-d">Full background check before joining our fleet.</div></div>
+          </div>
+          <div class="tp rev d1">
+            <div class="tpic" style="background:#ECFDF5;border:1px solid #A7F3D0;"><i data-lucide="map-pin" style="width:20px;height:20px;color:var(--emerald);stroke-width:2;"></i></div>
+            <div><div class="tp-t">Live GPS Sharing</div><div class="tp-d">Family can track your journey in real time.</div></div>
+          </div>
+          <div class="tp rev d2">
+            <div class="tpic" style="background:#EFF6FF;border:1px solid #BAE6FD;"><i data-lucide="clock" style="width:20px;height:20px;color:var(--sky);stroke-width:2;"></i></div>
+            <div><div class="tp-t">Always On Time</div><div class="tp-d">We arrive 10 minutes before your scheduled pickup.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="book" class="sec-white">
+  <div class="container">
+    <div class="rev"><div class="eyebrow">Quick Booking</div></div>
+    <h2 class="sh rev d1">Ready to Travel?</h2>
+    <div class="bgrid">
+      <div>
+        <p class="bdesc rev">Fill in your details — get a confirmed fare on WhatsApp in 60 seconds.</p>
+        <div class="clinks">
+          <a href="tel:9327032122" class="clink rev">
+            <div class="clic clic-or"><i data-lucide="phone-call" style="width:20px;height:20px;color:var(--or);stroke-width:2;"></i></div>
+            <div><div class="clbl">Call Direct</div><div class="cval">9327032122 · 7229805400</div></div>
+          </a>
+          <a href="https://wa.me/919327032122" target="_blank" class="clink rev d1">
+            <div class="clic clic-wa"><i data-lucide="message-circle" style="width:20px;height:20px;color:var(--wa);stroke-width:2;"></i></div>
+            <div><div class="clbl">WhatsApp</div><div class="cval">+91 7229805400</div></div>
+          </a>
+        </div>
+      </div>
+      <div class="fcard rev d1">
+        <div class="fh">Quick Enquiry</div>
+        <div class="fsub">Get a confirmed price in under 60 seconds</div>
+        <div class="fg"><label>Your Name</label><input type="text" id="fn" placeholder="Enter your full name"></div>
+        <div class="fg"><label>Phone Number</label><input type="tel" id="fp" placeholder="+91 XXXXX XXXXX"></div>
+        <div class="fr2">
+          <div class="fg"><label>From</label><select id="ff"><option>Udaipur</option><option>Ahmedabad</option><option>Udaipur Airport</option><option>Ahmedabad Airport</option></select></div>
+          <div class="fg"><label>To</label><select id="ft"><option>Ahmedabad</option><option>Udaipur</option><option>Udaipur Airport</option><option>Ahmedabad Airport</option></select></div>
+        </div>
+        <div class="fg"><label>Travel Date</label><input type="date" id="fd"></div>
+        <button class="subbtn" onclick="sendWA()"><i data-lucide="send" style="width:17px;height:17px;color:#fff;stroke-width:2.5;"></i>Send on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec-bg">
+  <div class="container">
+    <div class="rev"><div class="eyebrow">Reviews</div></div>
+    <h2 class="sh rev d1">What Travellers Say</h2>
+    <div class="tgrid2">
+      <div class="tc rev">
+        <div class="tc-stars"><i data-lucide="star" style="width:14px;height:14px;color:var(--or);fill:var(--or);stroke-width:1;"></i><i data-lucide="star" style="width:14px;height:14px;color:var(--or);fill:var(--or);stroke-width:1;"></i><i data-lucide="star" style="width:14px;height:14px;color:var(--or);fill:var(--or);stroke-width:1;"></i><i data-lucide="star" style="width:14px;height:14px;color:var(--or);fill:var(--or);stroke-width:1;"></i><i data-lucide="star" style="width:14px;height:14px;color:var(--or);fill:var(--or);stroke-width:1;"></i></div>
+        <p class="tc-q">"Booked last minute for Ahmedabad airport. Driver arrived 10 minutes early, car was spotless. Price was exactly what was quoted — zero surprises."</p>
+        <div class="tc-div"></div>
+        <div class="tc-auth"><div class="tcav av1">RM</div><div><div class="tc-name">Rahul M.</div><div class="tc-route">Udaipur → Ahmedabad Airport</div></div></div>
+      </div>
+      <div class="tc rev d1">
+        <div class="tc-stars"><i data-lucide="star" style="width:14px;height:14px;color:var(--or);fill:var(--or);stroke-width:1;"></i><i data-lucide="star" style="width:14px;height:14px;color:var(--or);fill:var(--or);stroke-width:1;"></i><i data-lucide="star" style="width:14px;height:14px;color:var(--or);fill:var(--or);stroke-width:1;"></i><i data-lucide="star" style="width:14px;height:14px;color:var(--or);fill:var(--or);stroke-width:1;"></i><i data-lucide="star" style="width:14px;height:14px;color:var(--or);fill:var(--or);stroke-width:1;"></i></div>
+        <p class="tc-q">"Family of 4, they arranged a clean Ertiga. Toll already included in the price — that's the best part. Will definitely book again."</p>
+        <div class="tc-div"></div>
+        <div class="tc-auth"><div class="tcav av2">PS</div><div><div class="tc-name">Priya S.</div><div class="tc-route">Ahmedabad → Udaipur</div></div></div>
+      </div>
+      <div class="tc rev d2">
+        <div class="tc-stars"><i data-lucide="star" style="width:14px;height:14px;color:var(--or);fill:var(--or);stroke-width:1;"></i><i data-lucide="star" style="width:14px;height:14px;color:var(--or);fill:var(--or);stroke-width:1;"></i><i data-lucide="star" style="width:14px;height:14px;color:var(--or);fill:var(--or);stroke-width:1;"></i><i data-lucide="star" style="width:14px;height:14px;color:var(--or);fill:var(--or);stroke-width:1;"></i><i data-lucide="star" style="width:14px;height:14px;color:var(--or);fill:var(--or);stroke-width:1;"></i></div>
+        <p class="tc-q">"Live GPS was incredibly reassuring. Highly professional. This is my permanent go-to for every Ahmedabad trip."</p>
+        <div class="tc-div"></div>
+        <div class="tc-auth"><div class="tcav av3">DK</div><div><div class="tc-name">Deepak K.</div><div class="tc-route">Udaipur → Ahmedabad</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="rev"><div class="eyebrow" style="color:var(--or);justify-content:center;">Book Your Ride</div></div>
+    <h2 class="cta-h rev d1">Ready to Go?<br><span class="or">We're Ready Too.</span></h2>
+    <p class="cta-s rev d2">Call or WhatsApp your travel details and get a confirmed cab in under 5 minutes.</p>
+    <div class="cta-btns rev d3">
+      <a href="tel:9327032122" class="btn-hero-or"><i data-lucide="phone-call" style="width:17px;height:17px;color:#fff;stroke-width:2.5;"></i>Call — 9327032122</a>
+      <a href="https://wa.me/917229805400" target="_blank" class="btn-hero-wa"><i data-lucide="message-circle" style="width:17px;height:17px;stroke-width:2.5;"></i>WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fin">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="logo-mark" style="width:30px;height:30px;border-radius:8px;"><i data-lucide="car" style="width:15px;height:15px;color:#fff;stroke-width:2.5;"></i></div>
+      <span style="font-family:Syne,sans-serif;font-size:15px;font-weight:800;color:var(--dark);">One Side Taxi · Payal Travels</span>
+    </div>
+    <div class="fcopy">© 2026 · Udaipur · 9327032122 · 7229805400</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.395.0/dist/umd/lucide.min.js"></script>
+<script>
+  lucide.createIcons();
+  const obs = new IntersectionObserver(e => e.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.add('in'); obs.unobserve(x.target); }
+  }), { threshold: .08 });
+  document.querySelectorAll('.rev').forEach(el => obs.observe(el));
+  function sendWA() {
+    const n = document.getElementById('fn').value || 'Guest',
+          p = document.getElementById('fp').value || 'N/A',
+          f = document.getElementById('ff').value,
+          t = document.getElementById('ft').value,
+          d = document.getElementById('fd').value || 'Not specified';
+    const msg = `Hi One Side Taxi,\n\nBooking enquiry:\n\nName: ${n}\nPhone: ${p}\nFrom: ${f}\nTo: ${t}\nDate: ${d}\n\nPlease confirm availability and fare. Thank you!`;
+    window.open(`https://wa.me/919327032122?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+</script>
+</body>
+</html>
